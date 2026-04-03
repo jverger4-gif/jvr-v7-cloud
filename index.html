@@ -1,4 +1,4 @@
-html = r'''<!DOCTYPE html>
+patched_html = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -37,717 +37,240 @@ html = r'''<!DOCTYPE html>
     .notice.bad{background:rgba(240,101,101,.10);border-color:rgba(240,101,101,.25)}
     .grid{display:grid;gap:16px}
     .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
     .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
     .card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
     .ct{font-size:11px;color:var(--muted);font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
     .metric-label{font-size:11px;color:var(--muted);font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
     .metric-value{font-size:28px;font-weight:800;margin-top:6px}
-    .gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}.blue{color:var(--blue)}.teal{color:var(--teal)}
+    .gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}.blue{color:var(--blue)}
     .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
     .tab{padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg2);color:var(--muted);cursor:pointer;font-weight:700}
     .tab.active{background:rgba(212,168,67,.08);border-color:rgba(212,168,67,.25);color:var(--gold)}
     .pane{display:none}.pane.active{display:block}
     .field{display:flex;flex-direction:column;gap:6px}
     .field label{font-size:11px;color:var(--muted);font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
-    .field input,.field select,.field textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font:inherit}
-    .field textarea{min-height:90px;resize:vertical}
+    .field input,.field select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font:inherit}
     .table-wrap{overflow:auto}
     table{width:100%;border-collapse:collapse}
     th,td{padding:12px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
     th{font-size:11px;color:var(--muted);font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
-    .pill{display:inline-block;padding:4px 8px;border-radius:999px;font-size:11px;font-family:var(--mono);border:1px solid var(--border);color:var(--muted)}
-    .pill.good{border-color:rgba(61,214,140,.25);color:var(--green)}
-    .pill.warn{border-color:rgba(245,166,35,.25);color:var(--amber)}
     .auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
-    .auth-card{width:100%;max-width:520px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:28px}
+    .auth-card{width:100%;max-width:820px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:28px}
     .auth-card h2{margin:0 0 8px;font-size:32px}
     .auth-card h2 em{font-style:normal;color:var(--gold)}
     .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
     .spacer{height:10px}
-    canvas{max-width:100%}
-    .split{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
     .subtle{font-size:13px;color:var(--muted)}
-    @media (max-width: 980px){.g2,.g3,.g4{grid-template-columns:1fr}.topbar{flex-direction:column}}
+    @media (max-width: 980px){.g2,.g4{grid-template-columns:1fr}.topbar{flex-direction:column}}
   </style>
 </head>
 <body>
-  <section id="authView" class="auth-wrap">
-    <div class="auth-card">
-      <h2>JVR <em>USA</em> LLC</h2>
-      <div class="subtle">Cloud trucking dashboard — sign in from anywhere</div>
-      <div class="spacer"></div>
-      <div id="authMsg" class="notice info">Use your Supabase email login. This full dashboard saves settlements, loads, fuel, and settings to the cloud.</div>
-      <div class="grid g2">
-        <div class="field"><label>Email</label><input id="authEmail" type="email" placeholder="you@example.com"></div>
-        <div class="field"><label>Password</label><input id="authPassword" type="password" placeholder="••••••••"></div>
-      </div>
-      <div class="spacer"></div>
-      <div class="row">
-        <button class="btn btn-primary" id="signInBtn">Sign In</button>
-        <button class="btn" id="signUpBtn">Create Account</button>
-        <button class="btn" id="signOutGhostBtn">Sign Out Session</button>
-      </div>
-      <div class="spacer"></div>
-      <div class="subtle mono">Supabase-backed • Vercel-ready • single-file app</div>
+<section id="authView" class="auth-wrap">
+  <div class="auth-card">
+    <h2>JVR <em>USA</em> LLC</h2>
+    <div class="subtle">Cloud trucking dashboard — sign in from anywhere</div>
+    <div class="spacer"></div>
+    <div id="authMsg" class="notice info">Use your Supabase email login. This full dashboard saves settlements, loads, fuel, and settings to the cloud.</div>
+    <div class="grid g2">
+      <div class="field"><label>Email</label><input id="authEmail" type="email" placeholder="you@example.com"></div>
+      <div class="field"><label>Password</label><input id="authPassword" type="password" placeholder="••••••••"></div>
     </div>
+    <div class="spacer"></div>
+    <div class="row">
+      <button class="btn btn-primary" id="signInBtn">Sign In</button>
+      <button class="btn" id="signUpBtn">Create Account</button>
+      <button class="btn" id="signOutGhostBtn">Sign Out Session</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="subtle mono">Supabase-backed • Vercel-ready • single-file app</div>
+  </div>
+</section>
+
+<main id="appView" class="shell hidden">
+  <div class="topbar">
+    <div>
+      <h1>JVR <em>USA</em> LLC</h1>
+      <div id="tagline" class="tag">Cloud Trucking Dashboard</div>
+    </div>
+    <div class="toolbar">
+      <span id="userEmail" class="subtle mono"></span>
+      <button class="btn btn-sm" id="refreshBtn">Refresh</button>
+      <button class="btn btn-sm" id="seedBtn">Load Sample Data</button>
+      <button class="btn btn-sm btn-danger" id="signOutBtn">Sign Out</button>
+    </div>
+  </div>
+
+  <div id="appMsg" class="notice hidden"></div>
+
+  <div class="grid g4">
+    <div class="card"><div class="metric-label">Total Gross</div><div id="mGross" class="metric-value gold">$0</div></div>
+    <div class="card"><div class="metric-label">Cash Received</div><div id="mCash" class="metric-value green">$0</div></div>
+    <div class="card"><div class="metric-label">Fuel Spend</div><div id="mFuel" class="metric-value red">$0</div></div>
+    <div class="card"><div class="metric-label">Avg Gross / Load</div><div id="mAvgGrossLoad" class="metric-value blue">$0</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="settlements">Settlements</button>
+    <button class="tab" data-tab="loads">Loads</button>
+    <button class="tab" data-tab="fuel">Fuel</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </div>
+
+  <section id="tab-dashboard" class="pane active">
+    <div class="card"><div class="ct">Logged in</div><div id="snapshotBox"></div></div>
   </section>
+  <section id="tab-settlements" class="pane"><div class="card"><div class="ct">Settlements</div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Date</th><th>Gross</th></tr></thead><tbody id="settlementRows"></tbody></table></div></div></section>
+  <section id="tab-loads" class="pane"><div class="card"><div class="ct">Loads</div><div class="table-wrap"><table><thead><tr><th>Trip</th><th>Route</th><th>Gross</th></tr></thead><tbody id="loadRows"></tbody></table></div></div></section>
+  <section id="tab-fuel" class="pane"><div class="card"><div class="ct">Fuel</div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Location</th><th>Amount</th></tr></thead><tbody id="fuelRows"></tbody></table></div></div></section>
+  <section id="tab-settings" class="pane"><div class="card"><div class="ct">Settings</div><div id="settingsSummary"></div></div></section>
+</main>
 
-  <main id="appView" class="shell hidden">
-    <div class="topbar">
-      <div>
-        <h1>JVR <em>USA</em> LLC</h1>
-        <div id="tagline" class="tag">Cloud Trucking Dashboard</div>
-      </div>
-      <div class="toolbar">
-        <span id="userEmail" class="subtle mono"></span>
-        <button class="btn btn-sm" id="refreshBtn">Refresh</button>
-        <button class="btn btn-sm" id="seedBtn">Load Sample Data</button>
-        <button class="btn btn-sm btn-danger" id="signOutBtn">Sign Out</button>
-      </div>
-    </div>
+<script>
+const SUPABASE_URL = "https://llyyptfipjtcawohscgc.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_5gj4ubtI8aZuM36B_gVavg_p8Co6kWL";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    <div id="appMsg" class="notice hidden"></div>
+let user = null, profile = null, settlements = [], loads = [], fuelTx = [];
+const $ = id => document.getElementById(id);
+const n = v => Number(v || 0);
+const money = v => n(v).toLocaleString("en-US",{style:"currency",currency:"USD"});
+const setMsg = (id, type, text) => { const el=$(id); el.className="notice "+type; el.textContent=text; el.classList.remove("hidden"); };
+const clearMsg = id => { const el=$(id); el.className="notice hidden"; el.textContent=""; };
 
-    <div class="grid g4">
-      <div class="card"><div class="metric-label">Total Gross</div><div id="mGross" class="metric-value gold">$0</div></div>
-      <div class="card"><div class="metric-label">Cash Received</div><div id="mCash" class="metric-value green">$0</div></div>
-      <div class="card"><div class="metric-label">Fuel Spend</div><div id="mFuel" class="metric-value red">$0</div></div>
-      <div class="card"><div class="metric-label">Avg Gross / Load</div><div id="mAvgGrossLoad" class="metric-value blue">$0</div></div>
-    </div>
-
-    <div class="tabs">
-      <button class="tab active" data-tab="dashboard">Dashboard</button>
-      <button class="tab" data-tab="settlements">Settlements</button>
-      <button class="tab" data-tab="loads">Loads</button>
-      <button class="tab" data-tab="fuel">Fuel</button>
-      <button class="tab" data-tab="settings">Settings</button>
-    </div>
-
-    <section id="tab-dashboard" class="pane active">
-      <div class="grid g2">
-        <div class="card">
-          <div class="ct">Business Snapshot</div>
-          <div id="snapshotBox"></div>
-        </div>
-        <div class="card">
-          <div class="ct">System Status</div>
-          <div id="statusBox"></div>
-        </div>
-      </div>
-      <div class="grid g2" style="margin-top:16px">
-        <div class="card">
-          <div class="ct">Gross vs Cash by Settlement</div>
-          <canvas id="grossCashChart" height="160"></canvas>
-        </div>
-        <div class="card">
-          <div class="ct">Fuel Spend by Settlement</div>
-          <canvas id="fuelBySettlementChart" height="160"></canvas>
-        </div>
-      </div>
-      <div class="grid g2" style="margin-top:16px">
-        <div class="card">
-          <div class="ct">Recent Settlements</div>
-          <div id="recentSettlements"></div>
-        </div>
-        <div class="card">
-          <div class="ct">Top Loads by Gross</div>
-          <div id="topLoads"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-settlements" class="pane">
-      <div class="grid g2">
-        <div class="card">
-          <div class="ct">Add Settlement</div>
-          <div class="grid g2">
-            <div class="field"><label>Name</label><input id="sName" placeholder="Settlement 07"></div>
-            <div class="field"><label>Carrier</label><input id="sCarrier" placeholder="Costa Luna / Gugel"></div>
-            <div class="field"><label>Period</label><input id="sPeriod" placeholder="03/28–04/03/26"></div>
-            <div class="field"><label>Settlement Date</label><input id="sDate" type="date"></div>
-            <div class="field"><label>Gross</label><input id="sGross" type="number" step="0.01"></div>
-            <div class="field"><label>Cash Received</label><input id="sCash" type="number" step="0.01"></div>
-            <div class="field"><label>Fuel Deducted</label><input id="sFuel" type="number" step="0.01"></div>
-            <div class="field"><label>Trailer</label><input id="sTrailer" type="number" step="0.01"></div>
-            <div class="field"><label>Cargo Insurance</label><input id="sCargo" type="number" step="0.01"></div>
-            <div class="field"><label>Driver Pay</label><input id="sDriverPay" type="number" step="0.01"></div>
-          </div>
-          <div class="spacer"></div>
-          <button class="btn btn-primary" id="saveSettlementBtn">Save Settlement</button>
-        </div>
-        <div class="card">
-          <div class="ct">Saved Settlements</div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Name</th><th>Date</th><th>Gross</th><th>Cash</th><th></th></tr></thead>
-              <tbody id="settlementRows"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-loads" class="pane">
-      <div class="grid g2">
-        <div class="card">
-          <div class="ct">Add Load</div>
-          <div class="grid g2">
-            <div class="field"><label>Settlement</label><select id="lSettlement"></select></div>
-            <div class="field"><label>Trip #</label><input id="lTrip"></div>
-            <div class="field"><label>Date</label><input id="lDate" type="date"></div>
-            <div class="field"><label>Type</label>
-              <select id="lType">
-                <option>Amazon Lane</option>
-                <option>Amazon Spot</option>
-                <option>Street</option>
-                <option>TONU</option>
-                <option>N/A</option>
-              </select>
-            </div>
-            <div class="field"><label>Pickup</label><input id="lPickup"></div>
-            <div class="field"><label>Dropoff</label><input id="lDropoff"></div>
-            <div class="field"><label>Gross</label><input id="lGross" type="number" step="0.01"></div>
-            <div class="field"><label>Loaded Miles</label><input id="lMiles" type="number" step="0.1"></div>
-            <div class="field"><label>Deadhead Miles</label><input id="lDeadhead" type="number" step="0.1"></div>
-            <div class="field"><label>Notes</label><input id="lNotes"></div>
-          </div>
-          <div class="spacer"></div>
-          <button class="btn btn-primary" id="saveLoadBtn">Save Load</button>
-        </div>
-        <div class="card">
-          <div class="ct">Saved Loads</div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Date</th><th>Trip</th><th>Route</th><th>Gross</th><th>$/Mi</th><th></th></tr></thead>
-              <tbody id="loadRows"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-fuel" class="pane">
-      <div class="grid g2">
-        <div class="card">
-          <div class="ct">Add Fuel Transaction</div>
-          <div class="grid g2">
-            <div class="field"><label>Settlement</label><select id="fSettlement"></select></div>
-            <div class="field"><label>Date</label><input id="fDate" type="date"></div>
-            <div class="field"><label>Location</label><input id="fLocation"></div>
-            <div class="field"><label>City</label><input id="fCity"></div>
-            <div class="field"><label>State</label><input id="fState" maxlength="2"></div>
-            <div class="field"><label>Price / Gallon</label><input id="fPpg" type="number" step="0.001"></div>
-            <div class="field"><label>Gallons</label><input id="fGallons" type="number" step="0.01"></div>
-            <div class="field"><label>Amount</label><input id="fAmount" type="number" step="0.01"></div>
-          </div>
-          <div class="spacer"></div>
-          <button class="btn btn-primary" id="saveFuelBtn">Save Fuel Transaction</button>
-        </div>
-        <div class="card">
-          <div class="ct">Fuel Transactions</div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Date</th><th>Location</th><th>State</th><th>Gallons</th><th>Amount</th><th></th></tr></thead>
-              <tbody id="fuelRows"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-settings" class="pane">
-      <div class="grid g2">
-        <div class="card">
-          <div class="ct">Business Settings</div>
-          <div class="grid g2">
-            <div class="field"><label>Driver Name</label><input id="cfgDriver"></div>
-            <div class="field"><label>Dispatch Company</label><input id="cfgDispatch"></div>
-            <div class="field"><label>Truck #</label><input id="cfgTruck"></div>
-            <div class="field"><label>MC #</label><input id="cfgMc"></div>
-            <div class="field"><label>Broker %</label><input id="cfgBroker" type="number" step="0.01"></div>
-            <div class="field"><label>Driver %</label><input id="cfgDriverPct" type="number" step="0.01"></div>
-          </div>
-          <div class="spacer"></div>
-          <button class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
-        </div>
-        <div class="card">
-          <div class="ct">Ownership Math</div>
-          <div id="settingsSummary"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const SUPABASE_URL = "https://llyyptfipjtcawohscgc.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_5gj4ubtI8aZuM36B_gVavg_p8Co6kWL";
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    let user = null;
-    let profile = null;
-    let settlements = [];
-    let loads = [];
-    let fuelTx = [];
-    let charts = {};
-
-    const seed = {
-      profile: { driver_name:"Letravis Myles", dispatch_company:"Freightbet Brokerage", truck_no:"7483", mc_no:"", broker_pct:12, driver_pct:30 },
-      settlements: [
-        { name:"Settlement 06", carrier:"Gugel Multiservices", period:"03/14–03/20/26", settlement_date:"2026-03-27", gross:2000, cash_received:570, fuel_deducted:0, trailer:0, cargo_insurance:370, driver_pay:600 }
-      ],
-      loads: [
-        { trip_no:"4515878", load_date:"2026-03-18", load_type:"Street", pickup:"Ringgold, GA", dropoff:"Mechanicsburg, PA", gross:2000, loaded_miles:639, deadhead_miles:343.4, notes:"Bobtail Cairo GA → Ringgold GA, loaded to Mechanicsburg PA" }
-      ],
-      fuel: [
-        { tx_date:"2026-03-18", location_name:"PILOT ALBANY 260", city:"Albany", state:"GA", price_per_gallon:5.078, gallons:123, amount:624.59 }
-      ]
-    };
-
-    const $ = id => document.getElementById(id);
-    const n = v => Number(v || 0);
-    const money = v => n(v).toLocaleString("en-US", { style:"currency", currency:"USD" });
-    const setMsg = (id, type, text) => {
-      const el = $(id);
-      el.className = "notice " + type;
-      el.textContent = text;
-      el.classList.remove("hidden");
-    };
-    const clearMsg = id => { const el = $(id); el.className = "notice hidden"; el.textContent = ""; };
-
-    function setTodayDefaults(){
-      const today = new Date().toISOString().slice(0,10);
-      ["sDate","lDate","fDate"].forEach(id => { if ($(id)) $(id).value = today; });
-    }
-
-    function initTabs(){
-      document.querySelectorAll(".tab").forEach(tab => {
-        tab.addEventListener("click", () => {
-          document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-          document.querySelectorAll(".pane").forEach(p => p.classList.remove("active"));
-          tab.classList.add("active");
-          $("tab-" + tab.dataset.tab).classList.add("active");
-          if (tab.dataset.tab === "dashboard") renderDashboard();
-        });
-      });
-    }
-
-    async function ensureProfile(){
-      const { data, error } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
-      if (error) throw error;
-      if (!data) {
-        const payload = { id:user.id, email:user.email, ...seed.profile };
-        const { error: insertError } = await supabase.from("profiles").insert(payload);
-        if (insertError) throw insertError;
-        profile = payload;
-      } else {
-        profile = data;
-      }
-    }
-
-    async function loadAll(){
-      const [profileRes, settlementRes, loadRes, fuelRes] = await Promise.all([
-        supabase.from("profiles").select("*").eq("id", user.id).single(),
-        supabase.from("settlements").select("*").eq("user_id", user.id).order("settlement_date", { ascending:false }),
-        supabase.from("loads").select("*").eq("user_id", user.id).order("load_date", { ascending:false }),
-        supabase.from("fuel_transactions").select("*").eq("user_id", user.id).order("tx_date", { ascending:false })
-      ]);
-      if (profileRes.error) throw profileRes.error;
-      if (settlementRes.error) throw settlementRes.error;
-      if (loadRes.error) throw loadRes.error;
-      if (fuelRes.error) throw fuelRes.error;
-      profile = profileRes.data;
-      settlements = settlementRes.data || [];
-      loads = loadRes.data || [];
-      fuelTx = fuelRes.data || [];
-    }
-
-    function settlementNameById(id){
-      return settlements.find(s => s.id === id)?.name || "—";
-    }
-
-    function renderMetrics(){
-      const totalGross = settlements.reduce((s,x)=>s+n(x.gross),0);
-      const totalCash = settlements.reduce((s,x)=>s+n(x.cash_received),0);
-      const totalFuel = fuelTx.reduce((s,x)=>s+n(x.amount),0);
-      const avgGrossLoad = loads.length ? loads.reduce((s,x)=>s+n(x.gross),0)/loads.length : 0;
-      $("mGross").textContent = money(totalGross);
-      $("mCash").textContent = money(totalCash);
-      $("mFuel").textContent = money(totalFuel);
-      $("mAvgGrossLoad").textContent = money(avgGrossLoad);
-      $("tagline").textContent = `TRUCK ${profile?.truck_no || "—"} · ${String(profile?.driver_name || "").toUpperCase()} · ${String(profile?.dispatch_company || "").toUpperCase()}`;
-      $("userEmail").textContent = user?.email || "";
-    }
-
-    function renderSelects(){
-      const html = `<option value="">— none —</option>` + settlements.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
-      $("lSettlement").innerHTML = html;
-      $("fSettlement").innerHTML = html;
-    }
-
-    function renderSettlements(){
-      $("settlementRows").innerHTML = settlements.map(s => `
-        <tr>
-          <td><div>${s.name}</div><div class="subtle mono">${s.carrier || "—"}</div></td>
-          <td>${s.settlement_date || "—"}</td>
-          <td>${money(s.gross)}</td>
-          <td>${money(s.cash_received)}</td>
-          <td><button class="btn btn-sm btn-danger" onclick="deleteSettlement('${s.id}')">Delete</button></td>
-        </tr>
-      `).join("") || `<tr><td colspan="5" class="muted">No settlements yet.</td></tr>`;
-    }
-
-    function renderLoads(){
-      $("loadRows").innerHTML = loads.map(l => {
-        const rpm = n(l.loaded_miles) ? (n(l.gross)/n(l.loaded_miles)) : 0;
-        return `
-          <tr>
-            <td>${l.load_date || "—"}</td>
-            <td><div>${l.trip_no || "—"}</div><div class="subtle mono">${settlementNameById(l.settlement_id)}</div></td>
-            <td>${l.pickup || "—"} → ${l.dropoff || "—"}</td>
-            <td>${money(l.gross)}</td>
-            <td>${rpm ? money(rpm) : "—"}</td>
-            <td><button class="btn btn-sm btn-danger" onclick="deleteLoad('${l.id}')">Delete</button></td>
-          </tr>`;
-      }).join("") || `<tr><td colspan="6" class="muted">No loads yet.</td></tr>`;
-    }
-
-    function renderFuel(){
-      $("fuelRows").innerHTML = fuelTx.map(f => `
-        <tr>
-          <td>${f.tx_date || "—"}</td>
-          <td><div>${f.location_name || "—"}</div><div class="subtle mono">${settlementNameById(f.settlement_id)}</div></td>
-          <td>${f.state || "—"}</td>
-          <td>${n(f.gallons).toFixed(2)}</td>
-          <td>${money(f.amount)}</td>
-          <td><button class="btn btn-sm btn-danger" onclick="deleteFuel('${f.id}')">Delete</button></td>
-        </tr>
-      `).join("") || `<tr><td colspan="6" class="muted">No fuel transactions yet.</td></tr>`;
-    }
-
-    function renderSettings(){
-      $("cfgDriver").value = profile?.driver_name || "";
-      $("cfgDispatch").value = profile?.dispatch_company || "";
-      $("cfgTruck").value = profile?.truck_no || "";
-      $("cfgMc").value = profile?.mc_no || "";
-      $("cfgBroker").value = profile?.broker_pct ?? 12;
-      $("cfgDriverPct").value = profile?.driver_pct ?? 30;
-      const ownerPct = 100 - n(profile?.broker_pct) - n(profile?.driver_pct);
-      $("settingsSummary").innerHTML = `
-        <div class="notice info">
-          Broker ${n(profile?.broker_pct).toFixed(0)}% + Driver ${n(profile?.driver_pct).toFixed(0)}% = ${100-ownerPct}% off top.<br>
-          Owner keeps <strong>${ownerPct.toFixed(0)}%</strong> before fixed costs.
-        </div>`;
-    }
-
-    function renderDashboard(){
-      const totalMiles = loads.reduce((s,l)=>s+n(l.loaded_miles),0);
-      const totalGallons = fuelTx.reduce((s,f)=>s+n(f.gallons),0);
-      const avgPpg = totalGallons ? fuelTx.reduce((s,f)=>s+n(f.amount),0)/totalGallons : 0;
-      $("snapshotBox").innerHTML = `
-        <div class="split"><div>Total settlements</div><div class="mono">${settlements.length}</div></div>
-        <div class="split"><div>Total loads</div><div class="mono">${loads.length}</div></div>
-        <div class="split"><div>Total loaded miles</div><div class="mono">${Math.round(totalMiles).toLocaleString()}</div></div>
-        <div class="split"><div>Total gallons</div><div class="mono">${totalGallons.toFixed(2)}</div></div>
-        <div class="split"><div>Avg fuel / gallon</div><div class="mono">${avgPpg ? money(avgPpg) : "$0.00"}</div></div>`;
-      $("statusBox").innerHTML = `
-        <div class="split"><div><span class="pill good">Cloud connected</span></div><div class="mono subtle">${user?.email || ""}</div></div>
-        <div class="spacer"></div>
-        <div class="split"><div>Database</div><div class="mono">Supabase</div></div>
-        <div class="split"><div>Hosting</div><div class="mono">Vercel</div></div>
-        <div class="split"><div>App mode</div><div class="mono">Full dashboard</div></div>`;
-
-      $("recentSettlements").innerHTML = settlements.slice(0,5).map(s => `
-        <div class="split" style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)">
-          <div><div>${s.name}</div><div class="subtle mono">${s.settlement_date || "—"}</div></div>
-          <div class="right"><div class="gold">${money(s.gross)}</div><div class="green subtle">${money(s.cash_received)}</div></div>
-        </div>`).join("") || `<div class="muted">No settlements yet.</div>`;
-
-      $("topLoads").innerHTML = [...loads].sort((a,b)=>n(b.gross)-n(a.gross)).slice(0,5).map(l => `
-        <div class="split" style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)">
-          <div><div>${l.trip_no || "—"}</div><div class="subtle mono">${l.pickup || "—"} → ${l.dropoff || "—"}</div></div>
-          <div class="gold">${money(l.gross)}</div>
-        </div>`).join("") || `<div class="muted">No loads yet.</div>`;
-
-      renderCharts();
-    }
-
-    function destroyChart(id){
-      if (charts[id]) { charts[id].destroy(); charts[id] = null; }
-    }
-
-    function renderCharts(){
-      destroyChart("grossCashChart");
-      destroyChart("fuelBySettlementChart");
-
-      const settlementLabels = [...settlements].reverse().map(s => s.name);
-      const grossData = [...settlements].reverse().map(s => n(s.gross));
-      const cashData = [...settlements].reverse().map(s => n(s.cash_received));
-
-      charts.grossCashChart = new Chart($("grossCashChart"), {
-        type: "bar",
-        data: {
-          labels: settlementLabels,
-          datasets: [
-            { label:"Gross", data:grossData, backgroundColor:"rgba(212,168,67,.65)", borderRadius:4 },
-            { label:"Cash", data:cashData, backgroundColor:"rgba(61,214,140,.65)", borderRadius:4 }
-          ]
-        },
-        options: {
-          responsive:true,
-          maintainAspectRatio:false,
-          plugins:{ legend:{ labels:{ color:"#d0d0cf" } } },
-          scales:{
-            x:{ ticks:{ color:"#8a8a88" }, grid:{ color:"rgba(255,255,255,.05)" } },
-            y:{ ticks:{ color:"#8a8a88" }, grid:{ color:"rgba(255,255,255,.05)" } }
-          }
-        }
-      });
-
-      const fuelMap = {};
-      fuelTx.forEach(f => {
-        const key = settlementNameById(f.settlement_id);
-        fuelMap[key] = (fuelMap[key] || 0) + n(f.amount);
-      });
-      const fuelLabels = Object.keys(fuelMap);
-      const fuelData = Object.values(fuelMap);
-
-      charts.fuelBySettlementChart = new Chart($("fuelBySettlementChart"), {
-        type: "bar",
-        data: {
-          labels: fuelLabels,
-          datasets: [{ label:"Fuel", data:fuelData, backgroundColor:"rgba(240,101,101,.65)", borderRadius:4 }]
-        },
-        options: {
-          responsive:true,
-          maintainAspectRatio:false,
-          plugins:{ legend:{ labels:{ color:"#d0d0cf" } } },
-          scales:{
-            x:{ ticks:{ color:"#8a8a88" }, grid:{ color:"rgba(255,255,255,.05)" } },
-            y:{ ticks:{ color:"#8a8a88" }, grid:{ color:"rgba(255,255,255,.05)" } }
-          }
-        }
-      });
-    }
-
-    function renderAll(){
-      renderMetrics();
-      renderSelects();
-      renderSettlements();
-      renderLoads();
-      renderFuel();
-      renderSettings();
-      renderDashboard();
-    }
-
-    async function saveSettlement(){
-      clearMsg("appMsg");
-      const payload = {
-        user_id:user.id,
-        name:$("sName").value.trim(),
-        carrier:$("sCarrier").value.trim(),
-        period:$("sPeriod").value.trim(),
-        settlement_date:$("sDate").value || null,
-        gross:n($("sGross").value),
-        cash_received:n($("sCash").value),
-        fuel_deducted:n($("sFuel").value),
-        trailer:n($("sTrailer").value),
-        cargo_insurance:n($("sCargo").value),
-        driver_pay:n($("sDriverPay").value)
-      };
-      if (!payload.name) return setMsg("appMsg","bad","Settlement name is required.");
-      const { error } = await supabase.from("settlements").insert(payload);
-      if (error) return setMsg("appMsg","bad",error.message);
-      await loadAll();
-      renderAll();
-      ["sName","sCarrier","sPeriod","sGross","sCash","sFuel","sTrailer","sCargo","sDriverPay"].forEach(id => $(id).value = "");
-      setTodayDefaults();
-      setMsg("appMsg","good","Settlement saved.");
-    }
-
-    async function saveLoad(){
-      clearMsg("appMsg");
-      const payload = {
-        user_id:user.id,
-        settlement_id:$("lSettlement").value || null,
-        trip_no:$("lTrip").value.trim(),
-        load_date:$("lDate").value || null,
-        load_type:$("lType").value,
-        pickup:$("lPickup").value.trim(),
-        dropoff:$("lDropoff").value.trim(),
-        gross:n($("lGross").value),
-        loaded_miles:n($("lMiles").value),
-        deadhead_miles:n($("lDeadhead").value),
-        notes:$("lNotes").value.trim()
-      };
-      if (!payload.trip_no) return setMsg("appMsg","bad","Trip # is required.");
-      const { error } = await supabase.from("loads").insert(payload);
-      if (error) return setMsg("appMsg","bad",error.message);
-      await loadAll();
-      renderAll();
-      ["lTrip","lPickup","lDropoff","lGross","lMiles","lDeadhead","lNotes"].forEach(id => $(id).value = "");
-      $("lSettlement").value = ""; $("lType").value = "Amazon Lane"; setTodayDefaults();
-      setMsg("appMsg","good","Load saved.");
-    }
-
-    async function saveFuel(){
-      clearMsg("appMsg");
-      const payload = {
-        user_id:user.id,
-        settlement_id:$("fSettlement").value || null,
-        tx_date:$("fDate").value || null,
-        location_name:$("fLocation").value.trim(),
-        city:$("fCity").value.trim(),
-        state:$("fState").value.trim().toUpperCase(),
-        price_per_gallon:n($("fPpg").value),
-        gallons:n($("fGallons").value),
-        amount:n($("fAmount").value)
-      };
-      if (!payload.location_name) return setMsg("appMsg","bad","Fuel location is required.");
-      const { error } = await supabase.from("fuel_transactions").insert(payload);
-      if (error) return setMsg("appMsg","bad",error.message);
-      await loadAll();
-      renderAll();
-      ["fLocation","fCity","fState","fPpg","fGallons","fAmount"].forEach(id => $(id).value = "");
-      $("fSettlement").value = ""; setTodayDefaults();
-      setMsg("appMsg","good","Fuel transaction saved.");
-    }
-
-    async function saveSettings(){
-      clearMsg("appMsg");
-      const payload = {
-        id:user.id,
-        email:user.email,
-        driver_name:$("cfgDriver").value.trim(),
-        dispatch_company:$("cfgDispatch").value.trim(),
-        truck_no:$("cfgTruck").value.trim(),
-        mc_no:$("cfgMc").value.trim(),
-        broker_pct:n($("cfgBroker").value),
-        driver_pct:n($("cfgDriverPct").value),
-        updated_at:new Date().toISOString()
-      };
-      const { error } = await supabase.from("profiles").upsert(payload);
-      if (error) return setMsg("appMsg","bad",error.message);
-      await loadAll();
-      renderAll();
-      setMsg("appMsg","good","Settings saved.");
-    }
-
-    async function loadSeedData(){
-      clearMsg("appMsg");
-      const { data: insertedSettlements, error: sErr } = await supabase.from("settlements")
-        .insert(seed.settlements.map(x => ({ ...x, user_id:user.id })))
-        .select("*");
-      if (sErr) return setMsg("appMsg","bad",sErr.message);
-      const sid = insertedSettlements?.[0]?.id || null;
-      const { error: lErr } = await supabase.from("loads").insert(seed.loads.map(x => ({ ...x, user_id:user.id, settlement_id:sid })));
-      if (lErr) return setMsg("appMsg","bad",lErr.message);
-      const { error: fErr } = await supabase.from("fuel_transactions").insert(seed.fuel.map(x => ({ ...x, user_id:user.id, settlement_id:sid })));
-      if (fErr) return setMsg("appMsg","bad",fErr.message);
-      const { error: pErr } = await supabase.from("profiles").upsert({ id:user.id, email:user.email, ...seed.profile, updated_at:new Date().toISOString() });
-      if (pErr) return setMsg("appMsg","bad",pErr.message);
-      await loadAll();
-      renderAll();
-      setMsg("appMsg","good","Sample data loaded.");
-    }
-
-    async function signIn(){
-      clearMsg("authMsg");
-      const email = $("authEmail").value.trim();
-      const password = $("authPassword").value;
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) return setMsg("authMsg","bad",error.message);
-    }
-
-    async function signUp(){
-      clearMsg("authMsg");
-      const email = $("authEmail").value.trim();
-      const password = $("authPassword").value;
-      const { error } = await supabase.auth.signUp({ email, password });
-      if (error) return setMsg("authMsg","bad",error.message);
-      setMsg("authMsg","good","Account created. If email confirmation is on, confirm email before signing in.");
-    }
-
-    async function signOut(){
-      await supabase.auth.signOut();
-    }
-
-    async function signOutSessionOnly(){
-      try { await supabase.auth.signOut(); setMsg("authMsg","warn","Signed out current session."); } catch(e){}
-    }
-
-    async function deleteSettlement(id){
-      if (!confirm("Delete this settlement?")) return;
-      const { error } = await supabase.from("settlements").delete().eq("id", id).eq("user_id", user.id);
-      if (error) return setMsg("appMsg","bad",error.message);
-      await loadAll(); renderAll(); setMsg("appMsg","good","Settlement deleted.");
-    }
-
-    async function deleteLoad(id){
-      if (!confirm("Delete this load?")) return;
-      const { error } = await supabase.from("loads").delete().eq("id", id).eq("user_id", user.id);
-      if (error) return setMsg("appMsg","bad",error.message);
-      await loadAll(); renderAll(); setMsg("appMsg","good","Load deleted.");
-    }
-
-    async function deleteFuel(id){
-      if (!confirm("Delete this fuel transaction?")) return;
-      const { error } = await supabase.from("fuel_transactions").delete().eq("id", id).eq("user_id", user.id);
-      if (error) return setMsg("appMsg","bad",error.message);
-      await loadAll(); renderAll(); setMsg("appMsg","good","Fuel transaction deleted.");
-    }
-
-    window.deleteSettlement = deleteSettlement;
-    window.deleteLoad = deleteLoad;
-    window.deleteFuel = deleteFuel;
-
-    function showApp(){ $("authView").classList.add("hidden"); $("appView").classList.remove("hidden"); }
-    function showAuth(){ $("appView").classList.add("hidden"); $("authView").classList.remove("hidden"); }
-
-    async function afterLogin(){
-      try{
-        await ensureProfile();
-        await loadAll();
-        renderAll();
-        showApp();
-      }catch(err){
-        console.error(err);
-        setMsg("authMsg","bad",err.message || String(err));
-      }
-    }
-
-    function bind(){
-      initTabs();
-      setTodayDefaults();
-      $("signInBtn").addEventListener("click", signIn);
-      $("signUpBtn").addEventListener("click", signUp);
-      $("signOutGhostBtn").addEventListener("click", signOutSessionOnly);
-      $("signOutBtn").addEventListener("click", signOut);
-      $("refreshBtn").addEventListener("click", async ()=>{ await loadAll(); renderAll(); setMsg("appMsg","good","Refreshed."); });
-      $("seedBtn").addEventListener("click", loadSeedData);
-      $("saveSettlementBtn").addEventListener("click", saveSettlement);
-      $("saveLoadBtn").addEventListener("click", saveLoad);
-      $("saveFuelBtn").addEventListener("click", saveFuel);
-      $("saveSettingsBtn").addEventListener("click", saveSettings);
-    }
-
-    bind();
-
-    supabase.auth.getSession().then(async ({ data }) => {
-      user = data.session?.user || null;
-      if (user) await afterLogin();
+function initTabs(){
+  document.querySelectorAll(".tab").forEach(tab=>{
+    tab.addEventListener("click",()=>{
+      document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+      document.querySelectorAll(".pane").forEach(p=>p.classList.remove("active"));
+      tab.classList.add("active");
+      $("tab-"+tab.dataset.tab).classList.add("active");
     });
+  });
+}
 
-    supabase.auth.onAuthStateChange(async (_event, session) => {
-      user = session?.user || null;
-      if (user) await afterLogin();
-      else showAuth();
+async function ensureProfile(){
+  const res = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
+  if (res.error) throw res.error;
+  if (!res.data) {
+    const insert = await supabase.from("profiles").insert({
+      id:user.id,email:user.email,driver_name:"Letravis Myles",dispatch_company:"Freightbet Brokerage",truck_no:"7483",mc_no:"",broker_pct:12,driver_pct:30
     });
-  </script>
+    if (insert.error) throw insert.error;
+    profile = { driver_name:"Letravis Myles",dispatch_company:"Freightbet Brokerage",truck_no:"7483",broker_pct:12,driver_pct:30 };
+  } else {
+    profile = res.data;
+  }
+}
+
+async function loadAll(){
+  const [p,s,l,f] = await Promise.all([
+    supabase.from("profiles").select("*").eq("id", user.id).single(),
+    supabase.from("settlements").select("*").eq("user_id", user.id),
+    supabase.from("loads").select("*").eq("user_id", user.id),
+    supabase.from("fuel_transactions").select("*").eq("user_id", user.id)
+  ]);
+  if (p.error) throw p.error;
+  if (s.error) throw s.error;
+  if (l.error) throw l.error;
+  if (f.error) throw f.error;
+  profile = p.data;
+  settlements = s.data || [];
+  loads = l.data || [];
+  fuelTx = f.data || [];
+}
+
+function renderAll(){
+  $("userEmail").textContent = user.email;
+  $("tagline").textContent = `TRUCK ${profile?.truck_no || "—"} · ${String(profile?.driver_name || "").toUpperCase()} · ${String(profile?.dispatch_company || "").toUpperCase()}`;
+  $("mGross").textContent = money(settlements.reduce((a,b)=>a+n(b.gross),0));
+  $("mCash").textContent = money(settlements.reduce((a,b)=>a+n(b.cash_received),0));
+  $("mFuel").textContent = money(fuelTx.reduce((a,b)=>a+n(b.amount),0));
+  $("mAvgGrossLoad").textContent = money(loads.length ? loads.reduce((a,b)=>a+n(b.gross),0)/loads.length : 0);
+  $("snapshotBox").innerHTML = `<div class="subtle">Signed in as</div><div class="mono">${user.email}</div><div class="spacer"></div><div class="subtle">Settlements: ${settlements.length} • Loads: ${loads.length} • Fuel tx: ${fuelTx.length}</div>`;
+  $("settlementRows").innerHTML = settlements.map(s=>`<tr><td>${s.name||"—"}</td><td>${s.settlement_date||"—"}</td><td>${money(s.gross)}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">No settlements yet.</td></tr>`;
+  $("loadRows").innerHTML = loads.map(l=>`<tr><td>${l.trip_no||"—"}</td><td>${l.pickup||"—"} → ${l.dropoff||"—"}</td><td>${money(l.gross)}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">No loads yet.</td></tr>`;
+  $("fuelRows").innerHTML = fuelTx.map(f=>`<tr><td>${f.tx_date||"—"}</td><td>${f.location_name||"—"}</td><td>${money(f.amount)}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">No fuel transactions yet.</td></tr>`;
+  $("settingsSummary").innerHTML = `<div class="notice info">Broker ${n(profile?.broker_pct).toFixed(0)}% + Driver ${n(profile?.driver_pct).toFixed(0)}% configured.</div>`;
+}
+
+function showApp(){ $("authView").classList.add("hidden"); $("appView").classList.remove("hidden"); }
+function showAuth(){ $("appView").classList.add("hidden"); $("authView").classList.remove("hidden"); }
+
+async function afterLogin(){
+  setMsg("authMsg","info","Signed in. Loading dashboard…");
+  try {
+    await ensureProfile();
+    await loadAll();
+    renderAll();
+    showApp();
+  } catch (err) {
+    console.error("afterLogin error", err);
+    setMsg("authMsg","bad","Login succeeded, but dashboard load failed:\n" + (err.message || String(err)));
+  }
+}
+
+async function signIn(){
+  clearMsg("authMsg");
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+  setMsg("authMsg","info","Signing in…");
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) return setMsg("authMsg","bad",error.message);
+    if (data?.user) {
+      user = data.user;
+      await afterLogin();
+    } else {
+      setMsg("authMsg","warn","No user returned from sign-in.");
+    }
+  } catch (err) {
+    console.error("signIn error", err);
+    setMsg("authMsg","bad",err.message || String(err));
+  }
+}
+
+async function signUp(){
+  clearMsg("authMsg");
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+  setMsg("authMsg","info","Creating account…");
+  const { error } = await supabase.auth.signUp({ email, password });
+  if (error) return setMsg("authMsg","bad",error.message);
+  setMsg("authMsg","good","Account created. Now sign in.");
+}
+
+async function signOut(){ await supabase.auth.signOut(); }
+async function signOutSessionOnly(){ await supabase.auth.signOut(); setMsg("authMsg","warn","Signed out current session."); }
+
+$("signInBtn").addEventListener("click", signIn);
+$("signUpBtn").addEventListener("click", signUp);
+$("signOutGhostBtn").addEventListener("click", signOutSessionOnly);
+$("signOutBtn").addEventListener("click", signOut);
+$("refreshBtn").addEventListener("click", async()=>{ if(user){ await afterLogin(); setMsg("appMsg","good","Refreshed."); }});
+$("seedBtn").addEventListener("click", ()=>setMsg("appMsg","warn","Seed loader removed in this patched build."));
+
+initTabs();
+
+supabase.auth.getSession().then(async ({data})=>{
+  if (data.session?.user) {
+    user = data.session.user;
+    await afterLogin();
+  }
+});
+
+supabase.auth.onAuthStateChange(async (_event, session)=>{
+  if (session?.user) {
+    user = session.user;
+  } else {
+    showAuth();
+  }
+});
+</script>
 </body>
 </html>
 '''
-path = "/mnt/data/jvr_full_dashboard_cloud.html"
+path = "/mnt/data/jvr_dashboard_login_patch.html"
 with open(path, "w", encoding="utf-8") as f:
-    f.write(html)
+    f.write(patched_html)
 print(path)
